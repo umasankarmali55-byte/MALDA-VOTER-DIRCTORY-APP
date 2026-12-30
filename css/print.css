@@ -1,0 +1,115 @@
+/* Print-Friendly Stylesheet (A4 Portrait & Landscape) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm;
+  }
+
+  body.print-landscape {
+    /* Note: Users can also confirm orientation in browser print dialog */
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 9.5pt !important;
+  }
+
+  .app-shell,
+  .modal-backdrop,
+  .toast-container {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block !important;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .print-header {
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .print-header h1 {
+    margin: 0;
+    font-size: 14pt;
+    color: #1e3a8a;
+  }
+
+  .print-header p {
+    margin: 2px 0 0;
+    font-size: 8.5pt;
+    color: #475569;
+  }
+
+  .print-meta {
+    text-align: right;
+    font-size: 8pt;
+    color: #475569;
+  }
+
+  .print-family-block {
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-family-head {
+    background: #eff6ff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    padding: 5px 8px;
+    border-bottom: 1px solid #cbd5e1;
+    font-weight: 700;
+    font-size: 9.5pt;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.2pt;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table th {
+    background: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    text-align: left;
+    font-weight: 700;
+  }
+
+  .print-table td {
+    border: 1px solid #cbd5e1;
+    padding: 4px 6px;
+    vertical-align: top;
+  }
+
+  .print-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-footer {
+    margin-top: 10px;
+    font-size: 7.5pt;
+    color: #64748b;
+    text-align: center;
+  }
+}

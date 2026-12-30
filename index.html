@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#1d4ed8"/>
+  <meta name="description" content="Complete offline-first PWA voter directory management system for Booth 96, Village Malda (Wards 2, 3 & 4) with family grouping, split/merge, import/export, PDF reports, and IndexedDB storage."/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Malda Voters"/>
+  <title>MALDA VOTER DIRECTORY — Offline PWA</title>
+  <link rel="manifest" href="./manifest.json"/>
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg"/>
+  <link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+  <link rel="stylesheet" href="./css/variables.css"/>
+  <link rel="stylesheet" href="./css/layout.css"/>
+  <link rel="stylesheet" href="./css/components.css"/>
+  <link rel="stylesheet" href="./css/print.css"/>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <img src="./icons/icon.svg" alt="Malda Voter Directory logo" class="brand-logo"/>
+        <div class="brand-text">
+          <h1 id="sidebar-app-name">MALDA VOTER DIRECTORY</h1>
+          <span id="sidebar-booth-info">Booth 96 — Village Malda</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Directory</div>
+        <button class="nav-item active" data-nav="dashboard">
+          <span data-icon="dashboard"></span>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-nav="voters">
+          <span data-icon="users"></span>
+          <span>Voter Directory</span>
+          <span class="nav-badge" id="nav-count-voters">0</span>
+        </button>
+        <button class="nav-item" data-nav="families">
+          <span data-icon="home"></span>
+          <span>Families</span>
+          <span class="nav-badge" id="nav-count-families">0</span>
+        </button>
+
+        <div class="nav-section-label">Data Tools</div>
+        <button class="nav-item" data-nav="import">
+          <span data-icon="upload"></span>
+          <span>Import Data</span>
+        </button>
+        <button class="nav-item" data-nav="reports">
+          <span data-icon="download"></span>
+          <span>Export &amp; Reports</span>
+        </button>
+
+        <div class="nav-section-label">System</div>
+        <button class="nav-item" data-nav="settings">
+          <span data-icon="settings"></span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="online-pill">
+          <span class="status-dot"></span>Offline Ready
+        </div>
+        <button class="btn btn-sm btn-primary hidden" id="btn-install">
+          <span data-icon="install"></span> Install App
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- App Update Banner -->
+      <div class="update-banner hidden" id="update-banner">
+        <span>A new version of MALDA VOTER DIRECTORY is ready.</span>
+        <button class="btn btn-sm" id="btn-apply-update" style="background:#ffffff;color:#1d4ed8;border:none;">Update Now</button>
+      </div>
+
+      <!-- Sticky Topbar with Global Search -->
+      <header class="topbar">
+        <div class="topbar-brand-mobile">
+          <img src="./icons/icon.svg" alt="Logo"/>
+          <span id="mobile-app-name">MALDA VOTERS</span>
+        </div>
+
+        <div class="global-search-wrap">
+          <span data-icon="search" class="search-icon" style="position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--text-muted);pointer-events:none;display:flex;"></span>
+          <input
+            type="search"
+            id="global-search"
+            class="global-search-input"
+            placeholder="Global search: name, EPIC, serial no, house no, family ID, ward..."
+            autocomplete="off"
+            aria-label="Global voter and family search"
+          />
+          <button type="button" id="global-search-clear" class="global-search-clear hidden" aria-label="Clear global search">
+            <span data-icon="x" style="width:15px;height:15px;display:flex;"></span>
+          </button>
+          <div id="global-search-results" class="search-results-dropdown hidden"></div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-sm btn-primary hide-mobile" id="btn-quick-add">
+            <span data-icon="plus"></span> Add Voter
+          </button>
+          <button type="button" class="btn btn-icon" id="btn-theme" aria-label="Toggle Light/Dark Theme"></button>
+        </div>
+      </header>
+
+      <!-- Active View -->
+      <main class="content-wrap" id="view-root">
+        <div style="padding:48px;text-align:center;" class="text-muted">Loading offline voter database...</div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <div class="bottom-nav-inner">
+        <button class="bnav-btn active" data-nav="dashboard">
+          <span data-icon="dashboard"></span>
+          <span>Home</span>
+        </button>
+        <button class="bnav-btn" data-nav="voters">
+          <span data-icon="users"></span>
+          <span>Voters</span>
+        </button>
+        <button class="bnav-btn" data-nav="families">
+          <span data-icon="home"></span>
+          <span>Families</span>
+        </button>
+        <button class="bnav-btn" data-nav="reports">
+          <span data-icon="download"></span>
+          <span>Export</span>
+        </button>
+        <button class="bnav-btn" data-nav="settings">
+          <span data-icon="settings"></span>
+          <span>Settings</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Modals, Toasts, and Print Container -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-container"></div>
+  <div id="print-root"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
